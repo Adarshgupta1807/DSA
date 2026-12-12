@@ -1,23 +1,24 @@
 class Solution {
-public:
-    void allsubsets(vector<int>& nums, vector<int>& current, vector<vector<int>>& result, int i){
-        if(i == nums.size()){
-            result.push_back(current);   // poora subset result mein daal do
+public: 
+    void solve(vector<int>& ans,vector<vector<int>>&result,vector<int>& nums,int i){
+        if(i==nums.size()){
+            result.push_back(ans);
             return;
         }
-        // include
-        current.push_back(nums[i]);
-        allsubsets(nums, current, result, i+1);
-        current.pop_back();
-
-        // exclude
-        allsubsets(nums, current, result, i+1);
+        //taking
+        ans.push_back(nums[i]);
+        solve(ans,result,nums,i+1);
+        //not taking
+        ans.pop_back();
+        solve(ans,result,nums,i+1);
     }
-
     vector<vector<int>> subsets(vector<int>& nums) {
+        vector<int> ans;
         vector<vector<int>> result;
-        vector<int> current;
-        allsubsets(nums, current, result, 0);
+        solve(ans,result,nums,0);
         return result;
     }
 };
+//vector<vector<int>> solve(vector<int>& ans,vector<vector<int>>&result,vector<int>& nums,int i) isko change
+//kar ke void kar denge kyuki humne result pehle se hi banaya hai bas push karna hai aur pop karna hai
+// return result nhi karenge kyuki void function hai
