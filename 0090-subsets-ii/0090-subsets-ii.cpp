@@ -1,26 +1,24 @@
 class Solution {
 public:
-    void getallSubsets(vector<int>& nums,vector<int>&ans,int i,vector<vector<int>>& allsubsets){
+    void solve(vector<int>&nums,vector<vector<int>>&result,vector<int>&ans,int i){
         if(i==nums.size()){
-            allsubsets.push_back(ans);
+            result.push_back(ans);
             return;
         }
         ans.push_back(nums[i]);
-        getallSubsets(nums,ans,i+1,allsubsets);
+        solve(nums,result,ans,i+1);
         ans.pop_back();
-
         int idx=i+1;
-        while(idx<nums.size()&&nums[idx]==nums[idx-1]){
+        while(idx<nums.size() && nums[idx]==nums[idx-1]){
             idx++;
         }
-        getallSubsets(nums,ans,idx,allsubsets);
-        //allsubsets.push_back(ans);
+        solve(nums,result,ans,idx);
     }
     vector<vector<int>> subsetsWithDup(vector<int>& nums) {
         sort(nums.begin(),nums.end());
-        vector<vector<int>> allsubsets;
         vector<int>ans;
-        getallSubsets(nums,ans,0,allsubsets);
-        return allsubsets;
+        vector<vector<int>> result;
+        solve(nums,result,ans,0);
+        return result;
     }
 };
