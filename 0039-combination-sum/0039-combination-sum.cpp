@@ -1,26 +1,21 @@
 class Solution {
 public:
-    set<vector<int>> s;
-    void allCombination(vector<int>&candidates,vector<int> &comb,vector<vector<int>> &ans,int idx,int target){
+    void solve(vector<int>& candidates, int target, int i,vector<vector<int>>&ans, vector<int>&result){
         if(target==0){
-            if(s.find(comb)==s.end()){
-                ans.push_back({comb});
-                s.insert(comb);
-            }
+            ans.push_back(result);
+            return;
         }
-        if(idx==candidates.size() || target<0) return;
-        
-        comb.push_back(candidates[idx]);
-        allCombination(candidates,comb,ans,idx+1,target-candidates[idx]);
-        allCombination(candidates,comb,ans,idx,target-candidates[idx]);
-        comb.pop_back();
-        allCombination(candidates,comb,ans,idx+1,target);
+        if(target<0 || i==candidates.size()) return;
+
+        result.push_back(candidates[i]);
+        solve(candidates,target-candidates[i],i,ans,result);
+        result.pop_back();
+        solve(candidates,target,i+1,ans,result);
     }
-    
     vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
         vector<vector<int>> ans;
-        vector<int> comb;
-        allCombination(candidates,comb,ans,0,target);
+        vector<int>result;
+        solve(candidates,target,0,ans,result);
         return ans;
     }
 };
