@@ -1,35 +1,28 @@
 class Solution {
 public:
-    bool isPalindrome(string &part){
-        int i=0;
-        int j=part.size()-1;
-        while(i<=j){
-            if(part[i]!=part[j]){
-                return false;
-            }
-            i++;
-            j--;
-        }
-        return true;
+    bool isPalindrome(string part){
+        string s2=part;
+        reverse(part.begin(),part.end());
+        return (s2==part);
     }
-    void getallPartitions(string s,vector<string>& partitions,vector<vector<string>> &ans){
+    void solve(string s, vector<vector<string>>&ans,vector<string>&result){
         if(s.size()==0){
-            ans.push_back(partitions);
+            ans.push_back(result);
             return;
         }
         for(int i=0;i<s.size();i++){
             string part=s.substr(0,i+1);
             if(isPalindrome(part)){
-                partitions.push_back(part);
-                getallPartitions(s.substr(i+1),partitions,ans);
-                partitions.pop_back();
+                result.push_back(part);
+                solve(s.substr(i+1),ans,result);
+                result.pop_back();
             }
         }
     }
     vector<vector<string>> partition(string s) {
-        vector<string> partitions;
         vector<vector<string>> ans;
-        getallPartitions(s,partitions,ans);
+        vector<string>result;
+        solve(s,ans,result);
         return ans;
     }
 };
