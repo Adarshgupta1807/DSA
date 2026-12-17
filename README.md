@@ -111,6 +111,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0005-longest-palindromic-substring](https://github.com/Adarshgupta1807/DSA/tree/master/0005-longest-palindromic-substring) |
+| [0022-generate-parentheses](https://github.com/Adarshgupta1807/DSA/tree/master/0022-generate-parentheses) |
 | [0042-trapping-rain-water](https://github.com/Adarshgupta1807/DSA/tree/master/0042-trapping-rain-water) |
 | [0053-maximum-subarray](https://github.com/Adarshgupta1807/DSA/tree/master/0053-maximum-subarray) |
 | [0055-jump-game](https://github.com/Adarshgupta1807/DSA/tree/master/0055-jump-game) |
@@ -236,6 +237,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0013-roman-to-integer](https://github.com/Adarshgupta1807/DSA/tree/master/0013-roman-to-integer) |
 | [0014-longest-common-prefix](https://github.com/Adarshgupta1807/DSA/tree/master/0014-longest-common-prefix) |
 | [0020-valid-parentheses](https://github.com/Adarshgupta1807/DSA/tree/master/0020-valid-parentheses) |
+| [0022-generate-parentheses](https://github.com/Adarshgupta1807/DSA/tree/master/0022-generate-parentheses) |
 | [0028-find-the-index-of-the-first-occurrence-in-a-string](https://github.com/Adarshgupta1807/DSA/tree/master/0028-find-the-index-of-the-first-occurrence-in-a-string) |
 | [0038-count-and-say](https://github.com/Adarshgupta1807/DSA/tree/master/0038-count-and-say) |
 | [0049-group-anagrams](https://github.com/Adarshgupta1807/DSA/tree/master/0049-group-anagrams) |
@@ -557,6 +559,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 ## Backtracking
 |  |
 | ------- |
+| [0022-generate-parentheses](https://github.com/Adarshgupta1807/DSA/tree/master/0022-generate-parentheses) |
 | [0037-sudoku-solver](https://github.com/Adarshgupta1807/DSA/tree/master/0037-sudoku-solver) |
 | [0039-combination-sum](https://github.com/Adarshgupta1807/DSA/tree/master/0039-combination-sum) |
 | [0040-combination-sum-ii](https://github.com/Adarshgupta1807/DSA/tree/master/0040-combination-sum-ii) |
@@ -750,6 +753,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0020-valid-parentheses](https://github.com/Adarshgupta1807/DSA/tree/master/0020-valid-parentheses) |
+| [0022-generate-parentheses](https://github.com/Adarshgupta1807/DSA/tree/master/0022-generate-parentheses) |
 | [0678-valid-parenthesis-string](https://github.com/Adarshgupta1807/DSA/tree/master/0678-valid-parenthesis-string) |
 | [0921-minimum-add-to-make-parentheses-valid](https://github.com/Adarshgupta1807/DSA/tree/master/0921-minimum-add-to-make-parentheses-valid) |
 | [1963-minimum-number-of-swaps-to-make-the-string-balanced](https://github.com/Adarshgupta1807/DSA/tree/master/1963-minimum-number-of-swaps-to-make-the-string-balanced) |
