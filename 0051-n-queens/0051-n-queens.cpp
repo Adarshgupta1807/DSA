@@ -1,7 +1,7 @@
 class Solution {
 public:
-    bool isSafe(vector<string> &board, int row, int col, int n){
-        // vertically
+    bool isSafe(vector<string>&board,int row, int col, int n){
+        //vertically
         for(int j=0;j<n;j++){
             if(board[row][j]=='Q') return false;
         }
@@ -9,17 +9,17 @@ public:
         for(int i=0;i<n;i++){
             if(board[i][col]=='Q') return false;
         }
-        //left-upper diagonal
-        for(int i=row,j=col;i>=0 && j>=0;i--,j--){
+        //left diagonal
+        for(int i=row,j=col;i>=0&&j>=0;i--,j--){
             if(board[i][j]=='Q') return false;
         }
-        //right-upper diagonal
-        for(int i=row,j=col;i>=0 && j<n;i--,j++){
+        //right diagonal
+        for(int i=row,j=col;i>=0&&j<n;i--,j++){
             if(board[i][j]=='Q') return false;
         }
         return true;
     }
-    void nQueens(vector<string> &board, int row, int n, vector<vector<string>> &ans){
+    void solve(vector<string>&board,vector<vector<string>> &ans, int row,int n){
         if(row==n){
             ans.push_back(board);
             return;
@@ -27,15 +27,16 @@ public:
         for(int j=0;j<n;j++){
             if(isSafe(board,row,j,n)){
                 board[row][j]='Q';
-                nQueens(board,row+1,n,ans);
-                board[row][j]='.';
+                solve(board,ans,row+1,n);
+                board[row][j]='.'; // backtracking
             }
         }
     }
     vector<vector<string>> solveNQueens(int n) {
         vector<string> board(n, string(n,'.'));
         vector<vector<string>> ans;
-        nQueens(board,0,n,ans);
+        //vector<string> result;
+        solve(board,ans,0,n);
         return ans;
     }
 };
